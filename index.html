@@ -34,7 +34,7 @@
   body{
     font-family:'Quicksand',sans-serif; color:var(--deep);
     background:linear-gradient(160deg,#e9d5ff 0%,#c4a1f0 40%,#9b6dd6 75%,#6b3fa0 100%);
-    background-attachment:fixed; min-height:100vh; overflow-x:hidden;
+    min-height:100vh; overflow-x:hidden;
   }
   #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
@@ -46,6 +46,7 @@
     transition:opacity 1.2s ease, visibility 1.2s ease, transform 1.2s ease;
   }
   #intro.gone{opacity:0;visibility:hidden;transform:scale(1.15)}
+  #intro.gone *{animation:none!important}
   #intro .pre{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;letter-spacing:.08em;opacity:0;animation:rise 1.4s .3s forwards}
   #intro h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3.2rem,15vw,6rem);line-height:1;margin:.2em 0;
     text-shadow:0 0 25px rgba(246,215,122,.7);opacity:0;animation:rise 1.4s .8s forwards}
@@ -74,7 +75,6 @@
     position:relative;border-radius:26px;padding:8px;
     background:linear-gradient(135deg,#fff3c4,#f6d77a 30%,#e3b8ff 60%,#fff3c4);
     box-shadow:0 0 40px rgba(246,215,122,.55),0 18px 50px rgba(59,29,110,.45);
-    animation:glow 4s ease-in-out infinite;
   }
   .photo-wrap img{display:block;width:100%;height:auto;border-radius:20px;background:var(--mist);min-height:300px}
   .photo-wrap::before,.photo-wrap::after{
@@ -87,10 +87,10 @@
   .invite{text-align:center;margin-top:34px;color:var(--white)}
   .invite .small{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;letter-spacing:.05em}
   .invite h2{
-    font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8rem,13vw,4.6rem);line-height:1.05;margin:10px 0 4px;
+    font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8rem,13vw,4.6rem);line-height:1.25;display:inline-block;padding:.18em .45em .28em;margin:2px 0 0;
     background:linear-gradient(90deg,#fff,#ffe9a8,#fff,#f8d9ee,#fff);background-size:250% auto;
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    animation:shine 6s linear infinite;filter:drop-shadow(0 3px 8px rgba(59,29,110,.45));
+    animation:shine 8s linear infinite;
   }
   .invite .full{font-family:'Cormorant Garamond',serif;font-size:1.15rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
   .invite .msg{margin-top:18px;font-family:'Cormorant Garamond',serif;font-size:1.25rem;line-height:1.55;font-style:italic;opacity:.95}
@@ -100,7 +100,7 @@
   /* ---------- Countdown ---------- */
   .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
   .count div{
-    background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.45);
     border-radius:18px;padding:14px 4px;text-align:center;color:#fff;
   }
   .count b{display:block;font-family:'Cormorant Garamond',serif;font-size:2rem;line-height:1}
@@ -136,7 +136,7 @@
   footer p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;margin-top:4px}
 
   /* ---------- Flying butterflies ---------- */
-  .bf{position:fixed;z-index:6;width:46px;height:46px;pointer-events:auto;cursor:pointer;opacity:.9;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
+  .bf{position:fixed;z-index:6;width:46px;height:46px;pointer-events:auto;cursor:pointer;opacity:.9;will-change:transform}
   .bf svg{width:100%;height:100%}
   .bf .wing{transform-origin:50% 50%;animation:flap .45s ease-in-out infinite alternate}
   .bf1{top:12%;left:-60px;animation:fly1 22s linear infinite}
@@ -148,8 +148,7 @@
   body.opened .snd{display:flex}
   .snd button{
     position:relative;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:1.25rem;color:#fff;
-    background:rgba(107,63,160,.55);border:1.5px solid rgba(255,255,255,.7);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(59,29,110,.4);
+    background:rgba(107,63,160,.8);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 6px 18px rgba(59,29,110,.4);
     transition:opacity .3s,transform .2s;
   }
   .snd button:active{transform:scale(.9)}
@@ -242,13 +241,15 @@
   <section class="cards reveal" style="margin-top:34px">
     <div class="card"><div class="ic">📅</div><div><small>Date of Baptism</small><p>December 13, 2026</p></div></div>
     <div class="card"><div class="ic">🕙</div><div><small>Time</small><p>10:00 AM</p></div></div>
-    <div class="card"><div class="ic">⛪</div><div><small>Place of Baptism</small><p>Ministry of Risen Christ Catholic Christian Church</p></div></div>
+    <div class="card"><div class="ic">⛪</div><div><small>Place of Baptism</small><p>Philippine Aglipayan Catholic Church</p></div></div>
     <div class="card"><div class="ic">✝️</div><div><small>Officiating Priest</small><p>Rev. Fr. R’dmar T. De Los Reyes</p></div></div>
   </section>
 
   <div class="actions reveal">
     <a class="btn" id="mapBtn" target="_blank" rel="noopener"
-       href="https://www.google.com/maps/search/?api=1&query=Philippine+Aglipayan+Catholic+Church">📍 View Location</a>
+       href="https://www.google.com/maps/search/?api=1&query=Philippine+Aglipayan+Catholic+Church">📍Church Location</a>
+    <a class="btn" id="venueBtn" target="_blank" rel="noopener"
+       href="https://maps.app.goo.gl/axXTzgfqiXViFhT96?g_st=afm">🗺️ Venue</a>
     <button class="btn alt" id="calBtn" type="button">🔔 Add to Calendar</button>
   </div>
 
@@ -324,9 +325,9 @@ document.getElementById('calBtn').addEventListener('click', () => {
 /* ---------- Sparkles, fireflies & petals ---------- */
 const cv = document.getElementById('fx'), cx = cv.getContext('2d');
 let W, H, parts = [];
-function resize(){ W = cv.width = innerWidth*devicePixelRatio; H = cv.height = innerHeight*devicePixelRatio; }
+function resize(){ const d=Math.min(window.devicePixelRatio||1,2); W = cv.width = innerWidth*d; H = cv.height = innerHeight*d; }
 addEventListener('resize', resize); resize();
-const DPR = () => devicePixelRatio;
+const DPR = () => Math.min(window.devicePixelRatio||1, 2);
 
 function make(type, x, y){
   const r = Math.random;
@@ -335,11 +336,12 @@ function make(type, x, y){
   if(type==='petal') return {t:'petal',x:r()*W,y:-20*DPR(),s:(5+r()*7)*DPR(),vy:(.6+r()*1)*DPR(),vx:(r()-.5)*.6*DPR(),rot:r()*6.28,vr:(r()-.5)*.04,ph:r()*6.28,c:['#f8d9ee','#e3c9ff','#fff','#d9bdf7'][Math.floor(r()*4)]};
   if(type==='burst'){const a=r()*6.28,v=(2+r()*5)*DPR();return {t:'burst',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:(2+r()*3)*DPR(),life:1};}
 }
-for(let i=0;i<70;i++) parts.push(make('spark'));
-for(let i=0;i<26;i++) parts.push(make('fly'));
-for(let i=0;i<14;i++){ const p=make('petal'); p.y=Math.random()*H; parts.push(p); }
+for(let i=0;i<40;i++) parts.push(make('spark'));
+for(let i=0;i<14;i++) parts.push(make('fly'));
+for(let i=0;i<10;i++){ const p=make('petal'); p.y=Math.random()*H; parts.push(p); }
 
-function burst(x=W/2, y=H/2, n=120){
+function burst(x=W/2, y=H/2, n=70){
+  if(parts.length>200) return;
   for(let i=0;i<n;i++) parts.push(make('burst',x,y));
 }
 function star(x,y,s){
@@ -347,8 +349,13 @@ function star(x,y,s){
   for(let i=0;i<8;i++){ const a=i*Math.PI/4, rr=i%2?s*.35:s; cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr); }
   cx.closePath(); cx.fill();
 }
+const glow=document.createElement('canvas'); glow.width=glow.height=48;
+(()=>{const g=glow.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);
+  gr.addColorStop(0,'rgba(255,236,150,1)'); gr.addColorStop(1,'rgba(255,236,150,0)'); g.fillStyle=gr; g.fillRect(0,0,48,48);})();
 let last = 0;
 function loop(t){
+  if(t-last<28){ requestAnimationFrame(loop); return; }
+  last=t;
   cx.clearRect(0,0,W,H);
   for(let i=parts.length-1;i>=0;i--){
     const p = parts[i];
@@ -359,9 +366,7 @@ function loop(t){
       p.ph += .03; p.x += p.vx + Math.sin(p.ph)*.3*DPR(); p.y += p.vy + Math.cos(p.ph*.8)*.3*DPR();
       if(p.x<0)p.x=W; if(p.x>W)p.x=0; if(p.y<0)p.y=H; if(p.y>H)p.y=0;
       const a = (Math.sin(p.ph*1.5)+1)/2*.8+.2;
-      const g = cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.s*4);
-      g.addColorStop(0,`rgba(255,236,150,${a})`); g.addColorStop(1,'rgba(255,236,150,0)');
-      cx.fillStyle = g; cx.beginPath(); cx.arc(p.x,p.y,p.s*4,0,6.28); cx.fill();
+      const r=p.s*4; cx.globalAlpha=a; cx.drawImage(glow,p.x-r,p.y-r,r*2,r*2); cx.globalAlpha=1;
     } else if(p.t==='petal'){
       p.ph += .02; p.y += p.vy; p.x += p.vx + Math.sin(p.ph)*.8*DPR(); p.rot += p.vr;
       if(p.y > H+30) { parts[i] = make('petal'); continue; }
@@ -370,7 +375,7 @@ function loop(t){
     } else if(p.t==='burst'){
       p.x += p.vx; p.y += p.vy; p.vy += .08*DPR(); p.vx *= .985; p.life -= .014;
       if(p.life <= 0){ parts.splice(i,1); continue; }
-      cx.fillStyle = `rgba(255,${200+Math.random()*55|0},${150+Math.random()*100|0},${p.life})`; star(p.x,p.y,p.s*(.5+p.life));
+      cx.fillStyle = `rgba(255,230,170,${p.life})`; star(p.x,p.y,p.s*(.5+p.life));
     }
   }
   requestAnimationFrame(loop);
@@ -378,133 +383,152 @@ function loop(t){
 requestAnimationFrame(loop);
 
 /* =====================================================
-   SOUND ENGINE  (Web Audio – synthesized, no audio files)
-   🎵 Lullaby : music-box "Twinkle Twinkle" (public domain) + soft pad
-   ✨ Fairy   : chimes on tap, shimmer on scroll, church bells, butterfly flutter
+   SOUND ENGINE (Web Audio, lightweight + limiter)
+   Music : music-box "Twinkle Twinkle" + soft pad
+   Fairy : chimes on tap, shimmer on scroll, bells, flutter
    ===================================================== */
-let AC=null, master, rev, musicBus, fxBus;
-let musicOn=true, fxOn=true, loopNode=null, loopTimer=null, padNodes=null, twinkleTimer=null, noteIdx=0, bellsDone=false;
+let AC=null, master, comp, rev, musicIn, fxBus, noiseBuf, padGain;
+let musicOn=true, fxOn=true, schedTimer=null, twinkleTimer=null, noteIdx=0, padOn=false;
+let voices=0, lastTap=0, lastShimmer=0, melIdx=0, nextT=0;
+const MAX_VOICES=20, BEAT=.62;
 const PENTA=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98];
 const N={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,A:880};
 const MELODY=("C1 C1 G1 G1 A1 A1 G2 F1 F1 E1 E1 D1 D1 C2 G1 G1 F1 F1 E1 E1 D2 "+
               "G1 G1 F1 F1 E1 E1 D2 C1 C1 G1 G1 A1 A1 G2 F1 F1 E1 E1 D1 D1 C2")
               .split(' ').map(s=>[N[s[0]],+s[1]]);
 
-function impulse(sec,decay){
-  const len=Math.floor(AC.sampleRate*sec), b=AC.createBuffer(2,len,AC.sampleRate);
-  for(let c=0;c<2;c++){ const d=b.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay); }
-  return b;
-}
 function initAudio(){
   if(AC) return true;
   const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return false;
-  AC=new Ctx();
-  master=AC.createGain(); master.gain.value=.85; master.connect(AC.destination);
-  rev=AC.createConvolver(); rev.buffer=impulse(2.8,2.4);
-  const rg=AC.createGain(); rg.gain.value=.4; rev.connect(rg); rg.connect(master);
-  musicBus=AC.createGain(); musicBus.gain.value=.55; musicBus.connect(master); musicBus.connect(rev);
-  fxBus=AC.createGain(); fxBus.gain.value=.8; fxBus.connect(master); fxBus.connect(rev);
+  try{ AC=new Ctx({latencyHint:'playback'}); }catch(e){ AC=new Ctx(); }
+  // master -> limiter -> speakers (stops clipping / crackle when sounds overlap)
+  comp=AC.createDynamicsCompressor();
+  comp.threshold.value=-18; comp.knee.value=24; comp.ratio.value=10; comp.attack.value=.004; comp.release.value=.2;
+  master=AC.createGain(); master.gain.value=.6;
+  master.connect(comp); comp.connect(AC.destination);
+  // small, cheap reverb (1 channel, 1.1 s)
+  const len=Math.floor(AC.sampleRate*1.1), ib=AC.createBuffer(1,len,AC.sampleRate), d=ib.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+  rev=AC.createConvolver(); rev.buffer=ib;
+  const rg=AC.createGain(); rg.gain.value=.22; rev.connect(rg); rg.connect(master);
+  // music bus
+  musicIn=AC.createGain(); musicIn.gain.value=1;
+  const mb=AC.createGain(); mb.gain.value=.55; musicIn.connect(mb); mb.connect(master);
+  const ms=AC.createGain(); ms.gain.value=.2; musicIn.connect(ms); ms.connect(rev);
+  // effects bus
+  fxBus=AC.createGain(); fxBus.gain.value=.7; fxBus.connect(master);
+  const fs=AC.createGain(); fs.gain.value=.25; fxBus.connect(fs); fs.connect(rev);
+  // reusable noise for the butterfly flutter
+  const nl=Math.floor(AC.sampleRate*.4); noiseBuf=AC.createBuffer(1,nl,AC.sampleRate);
+  const nd=noiseBuf.getChannelData(0); for(let i=0;i<nl;i++) nd[i]=Math.random()*2-1;
   return true;
 }
-function env(g,t,peak,dur){
-  g.gain.setValueAtTime(0.0001,t);
-  g.gain.exponentialRampToValueAtTime(peak,t+.01);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-}
-function tone(type,freq,t,peak,dur,dest){
+
+// one voice: oscillator + envelope, cleaned up when finished
+function tone(type,freq,t,peak,dur,dest,force){
+  if(!force && voices>=MAX_VOICES) return;
+  voices++;
   const o=AC.createOscillator(), g=AC.createGain();
-  o.type=type; o.frequency.value=freq; env(g,t,peak,dur);
-  o.connect(g); g.connect(dest); o.start(t); o.stop(t+dur+.05);
+  o.type=type; o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(peak,t+.008);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(dest);
+  o.onended=()=>{ voices--; try{g.disconnect();}catch(e){} };
+  o.start(t); o.stop(t+dur+.02);
 }
-function chime(freq,t,vol=.18){
-  tone('sine',freq,t,vol,2.2,fxBus);
-  tone('sine',freq*2.76,t,vol*.35,1.0,fxBus);
-  tone('sine',freq*5.4,t,vol*.12,.5,fxBus);
+function chime(freq,t,vol=.12){
+  tone('sine',freq,t,vol,1.3,fxBus);
+  tone('sine',freq*2.76,t,vol*.25,.55,fxBus);
 }
-function boxNote(freq,t,dest){
-  tone('triangle',freq,t,.16,1.6,dest);
-  tone('sine',freq*2,t,.06,.9,dest);
-  tone('sine',freq*4,t,.025,.4,dest);
+function boxNote(freq,t){
+  tone('triangle',freq,t,.12,1.0,musicIn,true);
+  tone('sine',freq*2,t,.035,.45,musicIn,true);
 }
-function bell(freq,t,vol=.2){
-  [[1,1],[2,.6],[2.4,.45],[3,.3],[4.2,.2],[5.4,.12]].forEach(([m,a],i)=>tone('sine',freq*m,t,vol*a,4.5/(1+i*.35),fxBus));
+function bell(freq,t,vol=.14){
+  tone('sine',freq,t,vol,2.6,fxBus);
+  tone('sine',freq*2.4,t,vol*.4,1.6,fxBus);
+  tone('sine',freq*4.2,t,vol*.18,.8,fxBus);
 }
 
 /* ----- effects ----- */
 function playTap(){
   if(!AC||!fxOn) return;
+  const now=performance.now(); if(now-lastTap<110) return; lastTap=now;
   const t=AC.currentTime, i=noteIdx++%PENTA.length;
   chime(PENTA[i],t);
-  if(Math.random()<.5) chime(PENTA[(i+2)%PENTA.length],t+.09,.08);
+  if(Math.random()<.4) chime(PENTA[(i+2)%PENTA.length],t+.09,.06);
 }
 function shimmer(){
   if(!AC||!fxOn) return;
+  const now=performance.now(); if(now-lastShimmer<900) return; lastShimmer=now;
   const t=AC.currentTime;
-  for(let i=0;i<6;i++) chime(PENTA[2+i],t+i*.07,.06);
+  for(let i=0;i<4;i++) chime(PENTA[3+i],t+i*.08,.045);
 }
 function churchBells(){
   if(!AC||!fxOn) return;
   const t=AC.currentTime;
-  bell(261.63,t,.2); bell(329.63,t+1.1,.17); bell(392,t+2.2,.17);
+  bell(261.63,t+.05,.14); bell(329.63,t+1.1,.12); bell(392,t+2.2,.12);
 }
 function swoosh(){
   if(!AC||!fxOn) return;
-  const t=AC.currentTime, len=Math.floor(AC.sampleRate*.5), b=AC.createBuffer(1,len,AC.sampleRate), d=b.getChannelData(0);
-  for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
-  const s=AC.createBufferSource(); s.buffer=b;
+  const t=AC.currentTime, s=AC.createBufferSource(); s.buffer=noiseBuf;
   const f=AC.createBiquadFilter(); f.type='bandpass'; f.Q.value=3;
-  f.frequency.setValueAtTime(800,t); f.frequency.exponentialRampToValueAtTime(5000,t+.4);
-  const g=AC.createGain(); env(g,t,.12,.45);
-  s.connect(f); f.connect(g); g.connect(fxBus); s.start(t);
-  chime(PENTA[8],t+.05,.08); chime(PENTA[6],t+.17,.06);
+  f.frequency.setValueAtTime(800,t); f.frequency.exponentialRampToValueAtTime(5000,t+.35);
+  const g=AC.createGain();
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.08,t+.04); g.gain.exponentialRampToValueAtTime(0.0001,t+.38);
+  s.connect(f); f.connect(g); g.connect(fxBus); s.start(t); s.stop(t+.4);
+  chime(PENTA[8],t+.05,.05); chime(PENTA[6],t+.16,.04);
 }
 function twinkleLoop(){
   clearTimeout(twinkleTimer);
   twinkleTimer=setTimeout(()=>{
-    if(AC && fxOn && !document.hidden && document.body.classList.contains('opened')){
-      const t=AC.currentTime, n=2+Math.floor(Math.random()*2), s=Math.floor(Math.random()*5);
-      for(let i=0;i<n;i++) chime(PENTA[(s+i*2)%9],t+i*.18,.045);
+    if(AC && fxOn && !document.hidden && voices<8 && document.body.classList.contains('opened')){
+      const t=AC.currentTime, s=Math.floor(Math.random()*5);
+      for(let i=0;i<2;i++) chime(PENTA[(s+i*2)%9],t+i*.18,.035);
     }
     twinkleLoop();
-  },3000+Math.random()*4000);
+  },3500+Math.random()*4000);
 }
 
-/* ----- music ----- */
+/* ----- music: notes are scheduled a little at a time (no big burst of oscillators) ----- */
 function startPad(){
-  if(!AC||padNodes) return;
-  const g=AC.createGain(); g.gain.setValueAtTime(0.0001,AC.currentTime); g.gain.linearRampToValueAtTime(.045,AC.currentTime+4); g.connect(musicBus);
-  const oscs=[130.81,196,261.63,329.63].map((f,i)=>{
-    const o=AC.createOscillator(); o.type=i%2?'sine':'triangle'; o.frequency.value=f; o.detune.value=(i-1.5)*4;
-    o.connect(g); o.start(); return o;
-  });
-  const lfo=AC.createOscillator(), lg=AC.createGain(); lfo.frequency.value=.15; lg.gain.value=.012;
-  lfo.connect(lg); lg.connect(g.gain); lfo.start();
-  padNodes={g,oscs,lfo};
+  if(!AC||padOn) return; padOn=true;
+  padGain=AC.createGain(); padGain.gain.setValueAtTime(0.0001,AC.currentTime);
+  padGain.gain.linearRampToValueAtTime(.03,AC.currentTime+4); padGain.connect(musicIn);
+  [130.81,196,261.63].forEach(f=>{ const o=AC.createOscillator(); o.type='sine'; o.frequency.value=f; o.connect(padGain); o.start(); });
 }
-function stopPad(){
-  if(!padNodes) return;
-  const {g,oscs,lfo}=padNodes; padNodes=null;
-  g.gain.cancelScheduledValues(AC.currentTime); g.gain.setTargetAtTime(0,AC.currentTime,.4);
-  setTimeout(()=>{ oscs.forEach(o=>o.stop()); lfo.stop(); g.disconnect(); },2500);
-}
-function playLullaby(){
+function scheduleMusic(){
+  clearTimeout(schedTimer);
   if(!AC||!musicOn) return;
-  const bus=AC.createGain(); bus.gain.value=1; bus.connect(musicBus); loopNode=bus;
-  const beat=.62; let t=AC.currentTime+.3;
-  MELODY.forEach(([f,b])=>{ boxNote(f,t,bus); t+=b*beat; });
-  loopTimer=setTimeout(playLullaby,(t-AC.currentTime+3)*1000);
+  const horizon=AC.currentTime+1.0;
+  while(nextT<horizon){
+    const [f,b]=MELODY[melIdx];
+    boxNote(f,nextT); nextT+=b*BEAT; melIdx++;
+    if(melIdx>=MELODY.length){ melIdx=0; nextT+=2.5; }
+  }
+  schedTimer=setTimeout(scheduleMusic,250);
 }
-function stopLullaby(){
-  clearTimeout(loopTimer);
-  if(loopNode){ const n=loopNode; loopNode=null; n.gain.setTargetAtTime(0,AC.currentTime,.15); setTimeout(()=>n.disconnect(),1500); }
+function startMusic(){
+  if(!AC) return;
+  startPad();
+  musicIn.gain.cancelScheduledValues(AC.currentTime);
+  musicIn.gain.setTargetAtTime(1,AC.currentTime,.3);
+  nextT=Math.max(nextT,AC.currentTime+.2);
+  scheduleMusic();
+}
+function stopMusic(){
+  clearTimeout(schedTimer);
+  if(!AC) return;
+  musicIn.gain.cancelScheduledValues(AC.currentTime);
+  musicIn.gain.setTargetAtTime(0,AC.currentTime,.2);
 }
 
 /* ----- controls ----- */
 const musicBtn=document.getElementById('musicBtn'), fxBtn=document.getElementById('fxBtn');
 function setMusic(on){
   musicOn=on; musicBtn.setAttribute('aria-pressed',on); musicBtn.classList.toggle('off',!on);
-  if(!AC) return;
-  if(on){ startPad(); playLullaby(); } else { stopLullaby(); stopPad(); }
+  on ? startMusic() : stopMusic();
 }
 function setFx(on){
   fxOn=on; fxBtn.setAttribute('aria-pressed',on); fxBtn.classList.toggle('off',!on);
@@ -516,7 +540,7 @@ function startSound(){
   if(!initAudio()) return;
   AC.resume();
   churchBells();
-  setTimeout(()=>{ if(musicOn){ startPad(); playLullaby(); } },2400);
+  setTimeout(()=>{ if(musicOn) startMusic(); },2400);
   twinkleLoop();
   const hint=document.getElementById('hint');
   setTimeout(()=>hint.classList.add('show'),3200);
@@ -528,25 +552,21 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 /* ----- interactions ----- */
-// Tap anywhere: chime + sparkle burst at your finger
 addEventListener('pointerdown',e=>{
   if(!document.body.classList.contains('opened')) return;
-  if(e.target.closest('.snd')||e.target.closest('.bf')||e.target.closest('.photo-wrap')) return;
+  if(e.target.closest('.snd')||e.target.closest('.bf')||e.target.closest('.photo-wrap')||e.target.closest('a,button')) return;
   playTap();
+  burst(e.clientX*DPR(), e.clientY*DPR(), 18);
+});
+document.querySelector('.photo-wrap').addEventListener('pointerdown',e=>{
+  if(AC&&fxOn){ const t=AC.currentTime; bell(392,t,.14); chime(PENTA[5],t+.15,.07); chime(PENTA[7],t+.3,.05); }
   burst(e.clientX*DPR(), e.clientY*DPR(), 36);
 });
-// Tap the photo: christening bell
-document.querySelector('.photo-wrap').addEventListener('pointerdown',e=>{
-  if(AC&&fxOn){ const t=AC.currentTime; bell(392,t,.2); chime(PENTA[5],t+.15,.1); chime(PENTA[7],t+.3,.08); }
-  burst(e.clientX*DPR(), e.clientY*DPR(), 70);
-});
-// Tap a butterfly: flutter
 document.querySelectorAll('.bf').forEach(b=>b.addEventListener('pointerdown',e=>{
-  swoosh(); burst(e.clientX*DPR(), e.clientY*DPR(), 50);
+  swoosh(); burst(e.clientX*DPR(), e.clientY*DPR(), 26);
 }));
-// Hover detail cards (desktop): soft note
 document.querySelectorAll('.card').forEach((c,i)=>c.addEventListener('pointerenter',e=>{
-  if(e.pointerType==='mouse'&&AC&&fxOn) chime(PENTA[i*2],AC.currentTime,.1);
+  if(e.pointerType==='mouse'&&AC&&fxOn) chime(PENTA[i*2],AC.currentTime,.07);
 }));
 </script>
 </body>
